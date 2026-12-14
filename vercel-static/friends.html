@@ -88,6 +88,7 @@ const COURSES={
  'LGST 6420':['Accountable AI','#f4c4b0','#c0563a'],
  'MGMT 6110':['Managing the Established Enterprise','#f6dc9c','#b38a17'],
  'MGMT 6910':['Negotiations','#e3d2b8','#8a6a3c'],
+ 'MGMT 7010':['Strategy and Competitive Advantage','',''],
  'MGMT 7310':['Technology Strategy','#a9dfc0','#2e8b57'],
  'MGMT 8010':['Entrepreneurship','#9fd0a6','#2f6e3b'],
  'MGMT 8120':['Social Entrepreneurship','#f2d0f0','#a447a0'],
@@ -99,8 +100,8 @@ const COURSES={
  'OIDD 6900':['Managerial Decision Making','#cfd6dd','#55697c'],
  'WHCP 6160':['Management Communication','#f5e1a6','#a98516']
 };
-const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika'];
-const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86'};
+const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika','Sam'];
+const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86',Sam:'#b5467a'};
 /* [person, course, section, days, start, end, quarter] */
 const RAW=[
  ['Megha','WHCP 6160','','M','10:15','11:44','Full'],
@@ -138,7 +139,13 @@ const RAW=[
  ['Shilika','WHCP 6160','006','T','8:30','9:59','Full'],
  ['Shilika','MGMT 6110','002','MW','10:15','11:44','Full'],
  ['Shilika','LGST 6120','001','MW','12:00','13:29','Q1'],
- ['Shilika','OIDD 7050','001','T','15:30','18:29','Q1']
+ ['Shilika','OIDD 7050','001','T','15:30','18:29','Q1'],
+ ['Sam','MKTG 6120','001','MW','8:30','9:59','Q1'],
+ ['Sam','ACCT 6130','001','MW','10:15','11:44','Full'],
+ ['Sam','OIDD 6900','401','TR','10:15','11:44','Full'],
+ ['Sam','WHCP 6160','018','R','12:00','13:29','Full'],
+ ['Sam','MGMT 7010','004','TR','13:45','15:14','Q2'],
+ ['Sam','LGST 6120','003','T','15:30','18:29','Q1']
 ];
 const DAYS=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['R','Thursday']];
 const START=8*60+30,END=18*60+30,SPAN=END-START;
