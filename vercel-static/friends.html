@@ -40,6 +40,7 @@ h1{font:600 clamp(30px,4vw,44px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spa
 .ev .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;color:var(--muted);font-size:11.5px}
 .ev .bar{position:absolute;left:0;top:0;bottom:0;width:5px;display:flex;flex-direction:column}.ev .bar i{flex:1}
 .ev .who{color:var(--d)}
+.ev.tiny{padding:5px 3px 5px 8px;font-size:11px}.ev.tiny .who{font-size:11px;word-break:break-word}.ev.tiny .meta span:not(.q){display:none}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .q{font-weight:700;font-size:10.5px;padding:0 6px;border-radius:4px;border:1px solid currentColor;color:var(--ink);background:var(--paper)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px clamp(16px,3vw,36px) 26px;color:var(--muted);font-size:13.5px;align-items:center}
@@ -79,6 +80,12 @@ h1{font:600 clamp(30px,4vw,44px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spa
 <script>
 {
 const COURSES={
+ 'BEPP 7660':['Economics of Having It All','',''],
+ 'HCMG 8600':['Leading Health Care Organizations','',''],
+ 'MKTG 7470':['Marketing Strategy for Technology Platforms','',''],
+ 'MGMT 7820':['Strategic Implementation','',''],
+ 'OIDD 6910':['Negotiations','',''],
+ 'MKTG 7790':['AI in Our Lives: The Behavioral Science of Autonomous Technology','',''],
  'ACCT 6130':['Fundamentals of Financial and Managerial Accounting','#bcd7f0','#3b78b5'],
  'FNCE 6110':['Corporate Finance','#c9e5c0','#4c8a3f'],
  'FNCE 6230':['Macroeconomics and the Global Economic Environment','#d9cdf2','#7055b5'],
@@ -100,8 +107,8 @@ const COURSES={
  'OIDD 6900':['Managerial Decision Making','#cfd6dd','#55697c'],
  'WHCP 6160':['Management Communication','#f5e1a6','#a98516']
 };
-const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika','Sam'];
-const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86',Sam:'#b5467a'};
+const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika','Sam','Victoria','Kim','Alice'];
+const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86',Sam:'#b5467a',Victoria:'#6d7a2a',Kim:'#5a6470',Alice:'#8a5a3c'};
 /* [person, course, section, days, start, end, quarter] */
 const RAW=[
  ['Megha','WHCP 6160','','M','10:15','11:44','Full'],
@@ -145,7 +152,25 @@ const RAW=[
  ['Sam','OIDD 6900','401','TR','10:15','11:44','Full'],
  ['Sam','WHCP 6160','018','R','12:00','13:29','Full'],
  ['Sam','MGMT 7010','004','TR','13:45','15:14','Q2'],
- ['Sam','LGST 6120','003','T','15:30','18:29','Q1']
+ ['Sam','LGST 6120','003','T','15:30','18:29','Q1'],
+ ['Victoria','MKTG 6120','001','MW','8:30','9:59','Q1'],
+ ['Victoria','OIDD 6910','401','MW','10:15','11:44','Full'],
+ ['Victoria','MGMT 7820','001','TR','10:15','11:44','Full'],
+ ['Victoria','WHCP 6160','018','R','12:00','13:29','Full'],
+ ['Victoria','MGMT 7010','004','TR','13:45','15:14','Q2'],
+ ['Victoria','BEPP 7660','001','T','15:30','18:29','Full'],
+ ['Kim','MKTG 7470','002','MW','10:15','11:44','Q2'],
+ ['Kim','FNCE 6110','005','TR','10:15','11:44','Full'],
+ ['Kim','WHCP 6160','018','R','12:00','13:29','Full'],
+ ['Kim','HCMG 8600','001','MW','13:45','15:14','Full'],
+ ['Kim','OIDD 6650','402','TR','13:45','15:14','Q2'],
+ ['Kim','BEPP 7660','001','T','15:30','18:29','Full'],
+ ['Alice','MKTG 6120','003','MW','10:15','11:44','Q1'],
+ ['Alice','OIDD 6900','401','TR','10:15','11:44','Full'],
+ ['Alice','MKTG 7790','003','MW','12:00','13:29','Q1'],
+ ['Alice','LGST 6130','003','MW','13:45','15:14','Q1'],
+ ['Alice','MGMT 6910','413','TR','13:45','15:14','Full'],
+ ['Alice','FNCE 6110','004','MW','15:30','16:59','Full']
 ];
 const DAYS=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['R','Thursday']];
 const START=8*60+30,END=18*60+30,SPAN=END-START;
@@ -193,18 +218,19 @@ function draw(){
     for(let m=9*60;m<END;m+=60)h+=`<div class="hl" style="top:${(m-START)/SPAN*100}%"></div>`;
     for(const e of blocks(d)){
       const[title]=COURSES[e.c];const cols=e.who.map(p=>PC[p]);const dk=cols.length>1?'var(--ink)':cols[0];const c=cols.length>1?`linear-gradient(90deg,${cols.map((x,i)=>`color-mix(in srgb,${x},var(--paper) 86%) ${i/cols.length*100}% ${(i+1)/cols.length*100}%`).join(',')})`:`color-mix(in srgb,${cols[0]},var(--paper) 86%)`;
-      const w=100/e.n,narrow=e.n>=4||(e.n===3&&e.en-e.st<=90);
+      const w=100/e.n,tiny=e.n>=6,narrow=e.n>=4||(e.n===3&&e.en-e.st<=90);
       const tag=e.q==='Full'?'':`<span class="q">${e.q}</span>`;
-      h+=`<div class="ev" tabindex="0" data-i='${esc(JSON.stringify({c:e.c,title,who:e.who,sec:[...e.sec],st:e.st,en:e.en,q:e.q}))}' style="--c:${c};--d:${dk};top:calc(${(e.st-START)/SPAN*100}% + 1px);height:calc(${(e.en-e.st)/SPAN*100}% - 3px);left:calc(${e.lane*w}% + 3px);width:calc(${w}% - 6px)">
-        <span class="bar">${cols.map(x=>`<i style="background:${x}"></i>`).join('')}</span><div class="who">${e.who.map(p=>`<span style="color:${PC[p]}">${esc(p)}</span>`).join(' &amp; ')}</div>
-        <div><span class="code">${e.c}</span>${narrow?'':' – '+esc(title)}</div>
+      h+=`<div class="ev${tiny?' tiny':''}" tabindex="0" data-i='${esc(JSON.stringify({c:e.c,title,who:e.who,sec:[...e.sec],st:e.st,en:e.en,q:e.q}))}' style="--c:${c};--d:${dk};top:calc(${(e.st-START)/SPAN*100}% + 1px);height:calc(${(e.en-e.st)/SPAN*100}% - 3px);left:calc(${e.lane*w}% + 3px);width:calc(${w}% - 6px)">
+        <span class="bar">${cols.map(x=>`<i style="background:${x}"></i>`).join('')}</span><div class="who">${e.who.map(p=>`<span style="color:${PC[p]}">${esc(tiny?p.slice(0,3):p)}</span>`).join(tiny?' ':' &amp; ')}</div>
+        <div><span class="code">${tiny?e.c.replace(' ','<br>'):e.c}</span>${narrow?'':' – '+esc(title)}</div>
         <div class="meta">${tag}<span>${narrow?fmt(e.st):fmt(e.st)+'–'+fmt(e.en)}</span></div></div>`;
     }
     h+='</div>';
   }
   cal.innerHTML=h;
   const mod=document.getElementById('modular');
-  mod.innerHTML=sel.has('Monica')?'<b>Off-grid:</b> Monica, MKTG 6130 Strategic Marketing Simulation (modular, Apr 2–10)':'';
+  const MOD=[['Kim','Feb 19–27'],['Monica','Apr 2–10']].filter(m=>sel.has(m[0]));
+  mod.innerHTML=MOD.length?'<b>Off-grid:</b> MKTG 6130 Strategic Marketing Simulation (modular): '+MOD.map(m=>m[0]+', '+m[1]).join('; '):'';
 }
 const pop=document.getElementById('pop');
 document.addEventListener('click',e=>{
