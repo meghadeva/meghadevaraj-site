@@ -87,6 +87,9 @@ const COURSES={
  'OIDD 6910':['Negotiations','',''],
  'MKTG 7790':['AI in Our Lives: The Behavioral Science of Autonomous Technology','',''],
  'WHCP 6180':['Entrepreneurial Communication','',''],
+ 'MKTG 7680':['Contagious: How Products, Ideas, and Behaviors Catch On','',''],
+ 'MGMT 6120':['Managing the Emerging Enterprise','',''],
+ 'CIMS 1300':['Advanced Screenwriting (non-Wharton)','',''],
  'ACCT 6130':['Fundamentals of Financial and Managerial Accounting','#bcd7f0','#3b78b5'],
  'FNCE 6110':['Corporate Finance','#c9e5c0','#4c8a3f'],
  'FNCE 6230':['Macroeconomics and the Global Economic Environment','#d9cdf2','#7055b5'],
@@ -108,8 +111,8 @@ const COURSES={
  'OIDD 6900':['Managerial Decision Making','#cfd6dd','#55697c'],
  'WHCP 6160':['Management Communication','#f5e1a6','#a98516']
 };
-const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika','Sam','Victoria','Kim','Alice','Samanta','Genesis'];
-const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86',Sam:'#b5467a',Victoria:'#6d7a2a',Kim:'#5a6470',Alice:'#8a5a3c',Samanta:'#4b3fa0',Genesis:'#1c7fc4'};
+const PEOPLE=['Megha','Manar','Julia','Monica','Grace','Shilika','Sam','Victoria','Kim','Alice','Samanta','Genesis','Nishant'];
+const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e',Shilika:'#1f8a86',Sam:'#b5467a',Victoria:'#6d7a2a',Kim:'#5a6470',Alice:'#8a5a3c',Samanta:'#4b3fa0',Genesis:'#1c7fc4',Nishant:'#a33a2a'};
 /* [person, course, section, days, start, end, quarter] */
 const RAW=[
  ['Megha','WHCP 6160','','M','10:15','11:44','Full'],
@@ -179,7 +182,14 @@ const RAW=[
  ['Genesis','MKTG 6120','007','TR','10:15','11:44','Q1'],
  ['Genesis','WHCP 6160','004','M','13:45','15:14','Full'],
  ['Genesis','MGMT 6910','413','TR','13:45','15:14','Full'],
- ['Genesis','OIDD 7050','003','W','15:30','18:29','Q1']
+ ['Genesis','OIDD 7050','003','W','15:30','18:29','Q1'],
+ ['Nishant','MGMT 6120','001','TR','8:30','9:59','Full'],
+ ['Nishant','MKTG 6120','003','MW','10:15','11:44','Q1'],
+ ['Nishant','MKTG 7680','402','MW','10:15','11:44','Q2'],
+ ['Nishant','WHCP 6180','001','T','12:00','13:29','Full'],
+ ['Nishant','MGMT 7010','004','TR','13:45','15:14','Q2'],
+ ['Nishant','CIMS 1300','401','W','13:45','16:44','Full'],
+ ['Nishant','MGMT 6910','412','T','15:30','18:29','Full']
 ];
 const DAYS=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['R','Thursday']];
 const START=8*60+30,END=18*60+30,SPAN=END-START;
@@ -238,7 +248,7 @@ function draw(){
   }
   cal.innerHTML=h;
   const mod=document.getElementById('modular');
-  const MOD=[['Kim','Feb 19–27'],['Monica','Apr 2–10']].filter(m=>sel.has(m[0]));
+  const MOD=[['Kim','Feb 19–27'],['Nishant','Feb 19–27'],['Monica','Apr 2–10']].filter(m=>sel.has(m[0]));
   mod.innerHTML=MOD.length?'<b>Off-grid:</b> MKTG 6130 Strategic Marketing Simulation (modular): '+MOD.map(m=>m[0]+', '+m[1]).join('; '):'';
 }
 const pop=document.getElementById('pop');
