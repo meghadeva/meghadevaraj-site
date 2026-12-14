@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends' spring 2027 schedules | Megha Devaraj</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e8,#1a1916);--paper:light-dark(#fffdf7,#23221e);--ink:light-dark(#20201d,#f1ece1);--muted:light-dark(#69675f,#a9a59a);--line:light-dark(#e4ddcf,#35332d);--line2:light-dark(#efe9dd,#2a2924);--forest:light-dark(#37634a,#8cc4a2);--coral:light-dark(#dc765f,#e8907c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Geist,Arial,Helvetica,sans-serif;overflow-x:clip}
+header{padding:22px clamp(16px,3vw,36px) 14px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+h1{font:600 clamp(30px,4vw,44px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-weight:600;cursor:pointer;user-select:none}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--pc);cursor:pointer}
+.chip:has(input:checked){border-color:var(--pc);background:color-mix(in srgb,var(--pc),var(--paper) 88%)}
+.chip:has(input:focus-visible){outline:2px solid var(--forest);outline-offset:2px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);padding:3px}
+.seg button{font:inherit;font-weight:600;border:0;background:none;color:var(--muted);min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--forest);outline-offset:1px}
+.wrap{padding:0 clamp(8px,2vw,24px) 18px;overflow-x:auto}
+.cal{min-width:860px;display:grid;grid-template-columns:58px repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dh{padding:10px 12px;font:600 18px/1.2 Fraunces,Georgia,serif;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.corner{border-bottom:1px solid var(--line)}
+.times,.day{position:relative;height:max(760px,calc(100vh - 190px))}
+.day{border-left:1px solid var(--line)}
+.hl{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}
+.times span{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.ev{position:absolute;border-radius:8px;padding:6px 8px 6px 12px;overflow:hidden;background:var(--c);color:var(--ink);border:1px solid color-mix(in srgb,var(--d),transparent 70%);font-size:12.5px;line-height:1.3;cursor:pointer;transition:filter .15s;box-shadow:0 1px 0 rgb(0 0 0/.06)}
+.ev:hover,.ev:focus-visible{filter:brightness(.96);outline:2px solid var(--d);z-index:3}
+.ev .who{font-weight:700;font-size:13.5px}
+.ev .code{font-weight:700}
+.ev .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;color:var(--muted);font-size:11.5px}
+.ev .bar{position:absolute;left:0;top:0;bottom:0;width:5px;display:flex;flex-direction:column}.ev .bar i{flex:1}
+.ev .who{color:var(--d)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.q{font-weight:700;font-size:10.5px;padding:0 6px;border-radius:4px;border:1px solid currentColor;color:var(--ink);background:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px clamp(16px,3vw,36px) 26px;color:var(--muted);font-size:13.5px;align-items:center}
+.legend b{color:var(--ink)}
+.sw{display:inline-block;width:28px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgb(0 0 0/.12)}
+#pop{position:fixed;z-index:10;max-width:320px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 20px 50px rgb(0 0 0/.18);display:none;font-size:14px}
+#pop h3{margin:0 0 4px;font:600 17px/1.25 Fraunces,Georgia,serif}
+#pop p{margin:4px 0}
+.note{font-size:12px;color:var(--muted);padding:0 clamp(16px,3vw,36px)}
+@media(prefers-reduced-motion:reduce){.ev{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Friends' spring 2027 schedules</h1>
+    <p class="sub">Check people to add their classes. Same class and section shows as one block.</p>
+  </div>
+  <div class="controls">
+    <div class="people" id="people"></div>
+    <div class="seg" id="qseg" role="group" aria-label="Quarter">
+      <button data-q="all" aria-pressed="true">Full semester</button>
+      <button data-q="Q1" aria-pressed="false">Q1</button>
+      <button data-q="Q2" aria-pressed="false">Q2</button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="cal" id="cal"></div></div>
+<div class="legend" id="legend">
+  <span><span class="q">Q1</span> first half only</span>
+  <span><span class="q">Q2</span> second half only</span>
+  <span>No tag = full semester. Colour = person; shared classes show both colours. Tap a block for details.</span>
+  <span id="modular"></span>
+</div>
+<div id="pop" role="dialog" aria-live="polite"></div>
+<p class="note">From CourseMatch schedules as of 10 Dec 2026.</p>
+<script>
+{
+const COURSES={
+ 'ACCT 6130':['Fundamentals of Financial and Managerial Accounting','#bcd7f0','#3b78b5'],
+ 'FNCE 6110':['Corporate Finance','#c9e5c0','#4c8a3f'],
+ 'FNCE 6230':['Macroeconomics and the Global Economic Environment','#d9cdf2','#7055b5'],
+ 'HCMG 8450':['U.S. Payer-Provider Strategy','#f7c9de','#b84a7e'],
+ 'LGST 6120':['Responsibility in Business','#c4c9f2','#4652b8'],
+ 'LGST 6130':['Business, Social Responsibility & the Environment','#b9e2dc','#2f8a7d'],
+ 'LGST 6420':['Accountable AI','#f4c4b0','#c0563a'],
+ 'MGMT 6110':['Managing the Established Enterprise','#f6dc9c','#b38a17'],
+ 'MGMT 6910':['Negotiations','#e3d2b8','#8a6a3c'],
+ 'MGMT 7310':['Technology Strategy','#a9dfc0','#2e8b57'],
+ 'MGMT 8010':['Entrepreneurship','#9fd0a6','#2f6e3b'],
+ 'MGMT 8120':['Social Entrepreneurship','#f2d0f0','#a447a0'],
+ 'MKTG 6120':['Dynamic Marketing Strategy','#ffd2a8','#d07a24'],
+ 'MKTG 7760':['Applied Probability Models in Marketing','#e8e3a3','#8f8622'],
+ 'OIDD 6150':['Operations Strategy','#a8dcee','#227a99'],
+ 'OIDD 6650':['Operations Management in Health Care','#f0b9c1','#b23c50'],
+ 'OIDD 6900':['Managerial Decision Making','#cfd6dd','#55697c'],
+ 'WHCP 6160':['Management Communication','#f5e1a6','#a98516']
+};
+const PEOPLE=['Megha','Manar','Julia','Monica','Grace'];
+const PC={Megha:'#3f7a57',Manar:'#3b6f99',Julia:'#c0634c',Monica:'#8a5aa8',Grace:'#b0861e'};
+/* [person, course, section, days, start, end, quarter] */
+const RAW=[
+ ['Megha','WHCP 6160','','M','10:15','11:44','Full'],
+ ['Megha','MGMT 8010','','TR','10:15','11:44','Q1'],
+ ['Megha','LGST 6120','','MW','12:00','13:29','Q1'],
+ ['Megha','ACCT 6130','','MW','13:45','15:14','Full'],
+ ['Megha','MGMT 7310','','TR','13:45','15:14','Full'],
+ ['Megha','FNCE 6230','','MW','15:30','16:59','Q1'],
+ ['Manar','MKTG 6120','001','MW','8:30','9:59','Q1'],
+ ['Manar','MGMT 6110','002','MW','10:15','11:44','Full'],
+ ['Manar','OIDD 6150','005','TR','10:15','11:44','Q1'],
+ ['Manar','ACCT 6130','004','MW','13:45','15:14','Full'],
+ ['Manar','WHCP 6160','009','T','13:45','15:14','Full'],
+ ['Julia','WHCP 6160','006','T','8:30','9:59','Full'],
+ ['Julia','MKTG 6120','003','MW','10:15','11:44','Q1'],
+ ['Julia','OIDD 6150','005','TR','10:15','11:44','Q1'],
+ ['Julia','ACCT 6130','003','MW','12:00','13:29','Full'],
+ ['Julia','FNCE 6230','005','MW','13:45','15:14','Q1'],
+ ['Julia','OIDD 6650','402','TR','13:45','15:14','Q2'],
+ ['Julia','HCMG 8450','001','T','15:30','18:29','Full'],
+ ['Julia','MKTG 7760','403','W','15:30','18:29','Full'],
+ ['Monica','ACCT 6130','001','MW','10:15','11:44','Full'],
+ ['Monica','LGST 6130','002','TR','10:15','11:44','Q2'],
+ ['Monica','MGMT 8120','001','TR','10:15','11:44','Q1'],
+ ['Monica','OIDD 6900','402','TR','12:00','13:29','Full'],
+ ['Monica','FNCE 6110','006','TR','13:45','15:14','Full'],
+ ['Monica','WHCP 6160','013','W','12:00','13:29','Full'],
+ ['Grace','FNCE 6110','002','MW','10:15','11:44','Full'],
+ ['Grace','OIDD 6900','401','TR','10:15','11:44','Full'],
+ ['Grace','MGMT 6110','003','MW','13:45','15:14','Full'],
+ ['Grace','MGMT 6910','414','TR','15:30','16:59','Full'],
+ ['Grace','WHCP 6160','019','R','13:45','15:14','Full'],
+ ['Grace','LGST 6420','002','W','15:30','18:29','Q2']
+];
+const DAYS=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['R','Thursday']];
+const START=8*60+30,END=18*60+30,SPAN=END-START;
+const mins=s=>{let[h,m]=s.split(':').map(Number);return h*60+m};
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+ap};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel,q='all';
+try{sel=new Set(JSON.parse(localStorage.getItem('fr-sel')))}catch(e){}
+if(!sel||!sel.size)sel=new Set(PEOPLE);
+
+const ppl=document.getElementById('people');
+ppl.innerHTML=PEOPLE.map(p=>`<label class="chip" style="--pc:${PC[p]}"><input type="checkbox" id="p-${p}" value="${p}" ${sel.has(p)?'checked':''}>${p}</label>`).join('');
+ppl.addEventListener('change',e=>{e.target.checked?sel.add(e.target.value):sel.delete(e.target.value);try{localStorage.setItem('fr-sel',JSON.stringify([...sel]))}catch(_){}draw()});
+document.getElementById('qseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q=b.dataset.q;for(const x of document.querySelectorAll('#qseg button'))x.setAttribute('aria-pressed',x===b);draw()});
+
+function blocks(day){
+  const m=new Map();
+  for(const[p,c,s,d,a,b,qq]of RAW){
+    if(!sel.has(p)||!d.includes(day))continue;
+    if(q!=='all'&&qq!=='Full'&&qq!==q)continue;
+    const st=mins(a),en=mins(b);
+    // merge same course + time; blank section (Megha) matches any section
+    let key=[...m.keys()].find(k=>{const o=m.get(k);return o.c===c&&o.st===st&&o.en===en&&(!s||!o.sec.size||o.sec.has(s))});
+    if(!key){key=c+st+s;m.set(key,{c,st,en,q:qq,who:[],sec:new Set()})}
+    const o=m.get(key);o.who.push(p);if(s)o.sec.add(s);
+  }
+  const list=[...m.values()].sort((x,y)=>x.st-y.st||y.en-x.en);
+  // lane layout per overlapping cluster
+  let cluster=[],cEnd=-1;
+  const flush=()=>{const lanes=[];for(const e of cluster){let i=lanes.findIndex(l=>l<=e.st);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=e.en;e.lane=i}for(const e of cluster)e.n=lanes.length;cluster=[]};
+  for(const e of list){if(e.st>=cEnd&&cluster.length)flush();cluster.push(e);cEnd=Math.max(cEnd,e.en)}
+  flush();
+  return list;
+}
+const names=w=>w.length<3?w.join(' & '):w.slice(0,-1).join(', ')+' & '+w.at(-1);
+function draw(){
+  const cal=document.getElementById('cal');
+  let h='<div class="corner"></div>'+DAYS.map(d=>`<div class="dh">${d[1]}</div>`).join('');
+  let t='<div class="times">';
+  for(let m=9*60;m<END;m+=60)t+=`<span style="top:${(m-START)/SPAN*100}%">${fmt(m)}</span>`;
+  t+='</div>';
+  h+=t;
+  for(const[d]of DAYS){
+    h+='<div class="day">';
+    for(let m=9*60;m<END;m+=60)h+=`<div class="hl" style="top:${(m-START)/SPAN*100}%"></div>`;
+    for(const e of blocks(d)){
+      const[title]=COURSES[e.c];const cols=e.who.map(p=>PC[p]);const dk=cols.length>1?'var(--ink)':cols[0];const c=cols.length>1?`linear-gradient(90deg,${cols.map((x,i)=>`color-mix(in srgb,${x},var(--paper) 86%) ${i/cols.length*100}% ${(i+1)/cols.length*100}%`).join(',')})`:`color-mix(in srgb,${cols[0]},var(--paper) 86%)`;
+      const w=100/e.n,narrow=e.n>=4||(e.n===3&&e.en-e.st<=90);
+      const tag=e.q==='Full'?'':`<span class="q">${e.q}</span>`;
+      h+=`<div class="ev" tabindex="0" data-i='${esc(JSON.stringify({c:e.c,title,who:e.who,sec:[...e.sec],st:e.st,en:e.en,q:e.q}))}' style="--c:${c};--d:${dk};top:calc(${(e.st-START)/SPAN*100}% + 1px);height:calc(${(e.en-e.st)/SPAN*100}% - 3px);left:calc(${e.lane*w}% + 3px);width:calc(${w}% - 6px)">
+        <span class="bar">${cols.map(x=>`<i style="background:${x}"></i>`).join('')}</span><div class="who">${e.who.map(p=>`<span style="color:${PC[p]}">${esc(p)}</span>`).join(' &amp; ')}</div>
+        <div><span class="code">${e.c}</span>${narrow?'':' – '+esc(title)}</div>
+        <div class="meta">${tag}<span>${narrow?fmt(e.st):fmt(e.st)+'–'+fmt(e.en)}</span></div></div>`;
+    }
+    h+='</div>';
+  }
+  cal.innerHTML=h;
+  const mod=document.getElementById('modular');
+  mod.innerHTML=sel.has('Monica')?'<b>Off-grid:</b> Monica, MKTG 6130 Strategic Marketing Simulation (modular, Apr 2–10)':'';
+}
+const pop=document.getElementById('pop');
+document.addEventListener('click',e=>{
+  const ev=e.target.closest('.ev');
+  if(!ev){pop.style.display='none';return}
+  const d=JSON.parse(ev.dataset.i);
+  pop.innerHTML=`<h3>${esc(d.c)}: ${esc(d.title)}</h3><p><b>${esc(names(d.who))}</b></p><p>${fmt(d.st)}–${fmt(d.en)} · ${d.q==='Full'?'Full semester':d.q+' only'}</p>${d.sec.length?`<p>Section ${d.sec.map(esc).join(', ')}</p>`:''}`;
+  pop.style.display='block';
+  const r=ev.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  pop.style.left=Math.min(innerWidth-pw-10,Math.max(10,r.right+8>innerWidth-pw?r.left-pw-8:r.right+8))+'px';
+  pop.style.top=Math.min(innerHeight-ph-10,Math.max(10,r.top))+'px';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.style.display='none';if(e.key==='Enter'&&e.target.classList?.contains('ev'))e.target.click()});
+draw();
+}
+</script>
+</body>
+</html>
